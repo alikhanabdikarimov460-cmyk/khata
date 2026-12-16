@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отели — Хата Алихана</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<header class="contains-inline">
+  <nav class="navbar lg:navbar-expand">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><span class="star">✦</span> ХАТА <span class="orange">АЛИХАНА</span></a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Menu">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navDrawer" aria-labelledby="navDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navDrawerLabel">ХАТА АЛИХАНА</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body d-flex flex-column lg:flex-row lg:align-items-center gap-5 w-100">
+          <ul class="nav navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="home"></a></li>
+          <li class="nav-item"><a class="nav-link active" href="hotels.html" aria-current="page" data-i18n="hotels"></a></li>
+          <li class="nav-item"><a class="nav-link" href="prices.html" data-i18n="prices"></a></li>
+          <li class="nav-item"><a class="nav-link" href="offers.html" data-i18n="offers"></a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="about"></a></li>
+          <li class="nav-item"><a class="nav-link" href="contacts.html" data-i18n="contacts"></a></li>
+          </ul>
+          <select id="lang" class="form-control w-auto" aria-label="Language">
+            <option value="ru">Русский</option><option value="en">English</option><option value="ky">Кыргызча</option>
+            <option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option>
+          </select>
+          <a class="btn btn-orange" href="hotels.html" data-i18n="book"></a>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="container page-head">
+    <p class="eyebrow">ХАТА АЛИХАНА</p>
+    <h1 class="h-big h-md"><span class="orange" data-i18n="hotels"></span></h1>
+  </section>
+  <section class="container block">
+    <div class="row g-6" id="grid"></div>
+  </section>
+</main>
+
+<dialog class="dialog" id="dlg" aria-labelledby="dName">
+  <div class="dialog-header">
+    <h3 class="dialog-title" id="dName"></h3>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <form id="bk">
+    <div class="dialog-body">
+      <img id="dImg" class="img-fluid rounded mb-6" alt="">
+      <div class="mb-5"><label class="form-label" for="room" data-i18n="room"></label><select id="room" class="form-control"></select></div>
+      <div class="mb-5"><label class="form-label" for="vw" data-i18n="view"></label><select id="vw" class="form-control"></select></div>
+      <div class="row g-5 mb-5">
+        <div class="col-6"><label class="form-label" for="din" data-i18n="checkin"></label><input type="date" id="din" class="form-control"></div>
+        <div class="col-6"><label class="form-label" for="dout" data-i18n="checkout"></label><input type="date" id="dout" class="form-control"></div>
+      </div>
+      <div class="mb-5"><label class="form-label" for="gname" data-i18n="name"></label><input id="gname" class="form-control" autocomplete="name"></div>
+      <div class="mb-5"><label class="form-label" for="gen" data-i18n="gender"></label><select id="gen" class="form-control"></select></div>
+      <div class="d-flex justify-content-between align-items-baseline">
+        <span><span data-i18n="nights"></span>: <b id="nn">0</b></span>
+        <span><span data-i18n="total"></span> <strong class="orange fs-2xl" id="tt">$0</strong></span>
+      </div>
+      <p id="err" class="fg-danger mt-3 mb-0" role="alert"></p>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn btn-orange" type="submit" data-i18n="send"></button>
+    </div>
+  </form>
+</dialog>
+<footer class="text-center py-9 muted">
+  <p class="mb-0">© 2026 ХАТА <span class="orange">АЛИХАНА</span> · <a href="contacts.html" data-i18n="contacts"></a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
